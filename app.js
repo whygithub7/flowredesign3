@@ -1,4 +1,4 @@
-// TestLab Application
+// TESTER 18+ Application
 document.addEventListener('DOMContentLoaded', () => {
     // Application state
     const state = {
@@ -14,7 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
         purchaseFrequency: null,
         preferenceProfile: null,
         lightboxImages: [],
-        currentLightboxIndex: 0
+        currentLightboxIndex: 0,
+        remainingKits: {} // Store remaining kits count for each product
     };
 
     // DOM elements
@@ -51,6 +52,22 @@ document.addEventListener('DOMContentLoaded', () => {
         updateTotalQuestions();
         setupAnalytics();
         initSlider();
+        
+        // ЕДИНСТВЕННОЕ событие аналитики - начало заполнения формы
+        let formStarted = false;
+        if (orderForm) {
+            orderForm.addEventListener('input', () => {
+                if (!formStarted) {
+                    formStarted = true;
+                    sendAnalytics(); // Отправляем возраст+пол+товар
+                }
+            });
+        }
+        
+        // Update progress bars after products are rendered
+        setTimeout(() => {
+            updateAllProgressBars();
+        }, 100);
     }
 
     // МИНИМАЛЬНАЯ аналитика - только возраст+пол+товар при заполнении формы
@@ -102,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         productsGrid.innerHTML = window.products.map(product => `
             <div class="product-card fade-in-up" data-product-id="${product.id}">
-                <img src="${product.mainImage}" alt="${product.name}" class="product-image">
+                <img src="${product.mainImage}" alt="${product.name}" class="product-image" loading="lazy">
                 <div class="flex-grow">
                     <h3 class="text-xl font-bold mb-2">${product.name}</h3>
                     <p class="text-gray-400 text-sm mb-3">${product.tagline}</p>
@@ -116,6 +133,20 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="flex items-center gap-2 mb-4">
                         ${window.utils.renderStars(5)}
                         <span class="text-sm text-gray-400">(${product.reviews.length} recensioni)</span>
+                    </div>
+                    
+                    <!-- Progress Bar for Remaining Kits -->
+                    <div class="remaining-kits-container mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-gray-300">Rimangono solo</span>
+                            <span class="remaining-count text-orange-400 font-bold text-lg" data-product-id="${product.id}">0</span>
+                            <span class="text-sm text-gray-300">kit</span>
+                        </div>
+                        <div class="progress-bar-bg bg-gray-700 rounded-full h-3 overflow-hidden">
+                            <div class="progress-bar-fill bg-gradient-to-r from-orange-500 to-red-500 h-full rounded-full transition-all duration-500 ease-out" 
+                                 data-product-id="${product.id}" 
+                                 style="width: 0%"></div>
+                        </div>
                     </div>
                 </div>
                 
@@ -132,6 +163,89 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Re-initialize Lucide icons
         lucide.createIcons();
+        
+        // Initialize remaining kits for all products
+        initializeRemainingKits();
+    }
+
+    // Remaining Kits Management
+    function initializeRemainingKits() {
+        // Initialize random remaining counts for each product (30-100)
+        window.products.forEach(product => {
+            if (!state.remainingKits[product.id]) {
+                state.remainingKits[product.id] = Math.floor(Math.random() * (100 - 30 + 1)) + 30;
+            }
+        });
+        
+        // Start the countdown timer
+        startRemainingKitsCountdown();
+        
+        // Update all progress bars
+        updateAllProgressBars();
+    }
+    
+    function updateAllProgressBars() {
+        window.products.forEach(product => {
+            updateProgressBar(product.id);
+        });
+    }
+    
+    function updateProgressBar(productId) {
+        const countElement = document.querySelector(`.remaining-count[data-product-id="${productId}"]`);
+        const progressElement = document.querySelector(`.progress-bar-fill[data-product-id="${productId}"]`);
+        const containerElement = document.querySelector(`.remaining-kits-container`).closest('.product-card[data-product-id="' + productId + '"]');
+        
+        if (countElement && progressElement) {
+            const remaining = state.remainingKits[productId] || 0;
+            const maxCount = 100; // Maximum possible count
+            const percentage = (remaining / maxCount) * 100;
+            
+            countElement.textContent = remaining;
+            progressElement.style.width = `${percentage}%`;
+        }
+    }
+    
+    function decreaseRemainingKit(productId) {
+        if (state.remainingKits[productId] && state.remainingKits[productId] > 0) {
+            state.remainingKits[productId]--;
+            
+            // Add visual effects
+            addDecreaseEffects(productId);
+            
+            // Update progress bar
+            updateProgressBar(productId);
+        }
+    }
+    
+    function addDecreaseEffects(productId) {
+        const countElement = document.querySelector(`.remaining-count[data-product-id="${productId}"]`);
+        const progressElement = document.querySelector(`.progress-bar-fill[data-product-id="${productId}"]`);
+        const containerElement = document.querySelector(`.product-card[data-product-id="${productId}"] .remaining-kits-container`);
+        
+        if (countElement) {
+            countElement.classList.add('decreasing');
+            setTimeout(() => countElement.classList.remove('decreasing'), 600);
+        }
+        
+        if (progressElement) {
+            progressElement.classList.add('flashing');
+            setTimeout(() => progressElement.classList.remove('flashing'), 800);
+        }
+        
+        if (containerElement) {
+            containerElement.classList.add('shaking');
+            setTimeout(() => containerElement.classList.remove('shaking'), 600);
+        }
+    }
+    
+    function startRemainingKitsCountdown() {
+        setInterval(() => {
+            // Randomly select a product to decrease
+            const randomProduct = window.products[Math.floor(Math.random() * window.products.length)];
+            if (randomProduct && state.remainingKits[randomProduct.id] > 0) {
+                decreaseRemainingKit(randomProduct.id);
+            }
+        }, Math.random() * (10000 - 3000) + 3000); // Random interval between 3-10 seconds
     }
 
     // Setup event listeners
@@ -190,15 +304,6 @@ document.addEventListener('DOMContentLoaded', () => {
         // Form submission
         if (orderForm) {
             orderForm.addEventListener('submit', handleFormSubmission);
-            
-            // ЕДИНСТВЕННОЕ событие аналитики - начало заполнения формы
-            let formStarted = false;
-            orderForm.addEventListener('input', () => {
-                if (!formStarted) {
-                    formStarted = true;
-                    sendAnalytics(); // Отправляем возраст+пол+товар
-                }
-            });
         }
 
         // Modal overlay clicks
@@ -372,7 +477,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         selectedKitDisplay.innerHTML = `
             <div class="flex items-center space-x-4">
-                <img src="${state.selectedKit.mainImage}" alt="${state.selectedKit.name}" class="w-16 h-16 object-cover rounded-lg">
+                <img src="${state.selectedKit.mainImage}" alt="${state.selectedKit.name}" class="w-16 h-16 object-cover rounded-lg" loading="lazy">
                 <div class="flex-grow">
                     <h3 class="font-bold text-lg">${state.selectedKit.name}</h3>
                     <p class="text-gray-400 text-sm">${state.selectedKit.tagline}</p>
@@ -383,27 +488,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             </div>
         `;
+        
+        // Заполняем скрытые поля формы
+        const sub4Input = document.getElementById('sub4');
+        const sub5Input = document.getElementById('sub5');
+        
+        if (sub4Input) {
+            sub4Input.value = state.selectedKit.name;
+        }
+        
+        if (sub5Input) {
+            sub5Input.value = location.origin + '/lander/flowred/' + state.selectedKit.mainImage;
+        }
     }
 
     // Form handling
     function handleFormSubmission(e) {
         e.preventDefault();
-        
-        // Store form data in hidden fields
-        const sub4Input = document.getElementById('sub4');
-        const sub5Input = document.getElementById('sub5');
-        
-        if (sub4Input) {
-            sub4Input.value = state.selectedKitId;
-        }
-        
-        if (sub5Input) {
-            sub5Input.value = JSON.stringify({
-                age: state.estimatedAge,
-                gender: state.estimatedGender,
-                profile: state.preferenceProfile
-            });
-        }
         
         // Submit form normally (will redirect to success page)
         e.target.submit();
@@ -423,12 +524,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (modalContent) {
             modalContent.innerHTML = `
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pb-20">
                     <div>
-                        <img src="${product.mainImage}" alt="${product.name}" class="w-full h-64 object-cover rounded-lg mb-4">
+                        <img src="${product.mainImage}" alt="${product.name}" class="w-full h-64 object-cover rounded-lg mb-4" loading="lazy">
                         <div class="grid grid-cols-4 gap-2">
                             ${product.thumbnails.slice(0, 4).map(thumb => `
-                                <img src="${thumb}" alt="Thumbnail" class="product-thumbnail w-full h-16 object-cover rounded cursor-pointer hover:opacity-80 transition-opacity" data-product-id="${product.id}">
+                                <img src="${thumb}" alt="Thumbnail" class="product-thumbnail w-full h-16 object-cover rounded cursor-pointer hover:opacity-80 transition-opacity" data-product-id="${product.id}" loading="lazy">
                             `).join('')}
                         </div>
                     </div>
@@ -454,23 +555,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
                         <div class="mb-6">
                             <h4 class="font-bold mb-3">Recensioni Clienti:</h4>
-                            <div class="space-y-3 max-h-40 overflow-y-auto">
+                            <div class="space-y-3">
                                 ${product.reviews.slice(0, 3).map(review => `
-                                    <div class="bg-gray-700/50 p-3 rounded-lg">
-                                        <div class="flex items-center justify-between mb-2">
-                                            <span class="font-medium text-sm">${review.name}</span>
-                                            <div class="flex">${window.utils.renderStars(review.rating)}</div>
+                                    <div class="bg-gray-700/50 p-3 rounded-lg flex items-center space-x-3">
+                                        ${review.photo ? `<img src="${review.photo}" alt="Foto recensione" class="w-12 h-12 object-cover rounded flex-shrink-0" loading="lazy">` : ''}
+                                        <div class="flex-grow">
+                                            <div class="flex items-center justify-between mb-2">
+                                                <span class="font-medium text-sm">${review.name}</span>
+                                                <div class="flex">${window.utils.renderStars(review.rating)}</div>
+                                            </div>
+                                            <p class="text-xs text-gray-400 italic">"${review.text}"</p>
                                         </div>
-                                        <p class="text-xs text-gray-400 italic">"${review.text}"</p>
                                     </div>
                                 `).join('')}
                             </div>
                         </div>
-
-                        <button class="select-kit-btn w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-300" data-kit-id="${product.id}">
-                            Seleziona Questo Kit
-                        </button>
                     </div>
+                </div>
+                
+                <!-- Закрепленная кнопка внизу -->
+                <div class="sticky bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-600 p-4 mt-6">
+                    <button class="select-kit-btn w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-6 rounded-lg transition-colors duration-300 shadow-lg" data-kit-id="${product.id}">
+                        Seleziona Questo Kit
+                    </button>
                 </div>
             `;
         }
@@ -494,6 +601,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let touchEndX = 0;
 
     function handleSwipe() {
+        if (!state.lightboxImages || state.lightboxImages.length === 0) {
+            return;
+        }
+        
         const swipeThreshold = 50;
         const swipeDistance = touchEndX - touchStartX;
         
@@ -511,10 +622,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // Lightbox functionality
     function openLightbox(imageSrc, productId) {
         const product = window.products.find(p => p.id === productId);
-        if (product) {
-            state.lightboxImages = product.thumbnails;
-            state.currentLightboxIndex = state.lightboxImages.indexOf(imageSrc);
+        
+        // Всегда начинаем с текущего изображения, которое кликнул пользователь
+        if (product && product.thumbnails && product.thumbnails.length > 0) {
+            // Создаем массив, начиная с кликнутого изображения
+            state.lightboxImages = [imageSrc, ...product.thumbnails.filter(img => img !== imageSrc)];
+            state.currentLightboxIndex = 0; // Всегда начинаем с первого (кликнутого) изображения
         } else {
+            // Если нет thumbnails, используем только текущее изображение
             state.lightboxImages = [imageSrc];
             state.currentLightboxIndex = 0;
         }
@@ -544,10 +659,25 @@ document.addEventListener('DOMContentLoaded', () => {
         if (lightboxOverlay) {
             lightboxOverlay.style.opacity = '0';
             lightboxOverlay.style.pointerEvents = 'none';
+            
+            // Очистить изображение при закрытии
+            const lightboxImage = document.getElementById('lightbox-image');
+            if (lightboxImage) {
+                lightboxImage.src = '';
+                lightboxImage.alt = 'Immagine ingrandita';
+            }
+            
+            // Сбросить состояние lightbox
+            state.lightboxImages = [];
+            state.currentLightboxIndex = 0;
         }
     }
 
     function navigateLightbox(direction) {
+        if (!state.lightboxImages || state.lightboxImages.length === 0) {
+            return;
+        }
+        
         state.currentLightboxIndex += direction;
         
         if (state.currentLightboxIndex < 0) {
@@ -561,8 +691,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateLightboxImage() {
         const lightboxImage = document.getElementById('lightbox-image');
-        if (lightboxImage && state.lightboxImages[state.currentLightboxIndex]) {
-            lightboxImage.src = state.lightboxImages[state.currentLightboxIndex];
+        if (lightboxImage && state.lightboxImages && state.lightboxImages.length > 0) {
+            const currentImage = state.lightboxImages[state.currentLightboxIndex];
+            if (currentImage) {
+                lightboxImage.src = currentImage;
+                lightboxImage.alt = `Immagine ${state.currentLightboxIndex + 1} di ${state.lightboxImages.length}`;
+            }
         }
     }
 

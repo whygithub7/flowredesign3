@@ -1,4 +1,4 @@
-// Product data for TestLab
+// Product data for TESTER 18+
 window.products = [
     {
         id: 'kit1',
@@ -24,11 +24,11 @@ window.products = [
         specs: "Viagra Connect contiene Sildenafil. Preservativi in lattice di gomma naturale. Lubrificante a base siliconica, compatibile con preservativi. Leggere attentamente le istruzioni prima dell'uso.",
         usageTips: "Assumere Viagra Connect un'ora prima dell'attività. Creare un ambiente rilassante. Comunicazione aperta sui desideri. Seguire sempre le corrette pratiche igieniche.",
         reviews: [
-            { name: "Marco e Sonia", rating: 5, text: "Prodotti di qualità eccellente, consegna veloce. Molto soddisfatti del kit.", photo: null },
-            { name: "Luigi", rating: 4, text: "I preservativi sono interessanti, ci vuole un po' per abituarsi. Nel complesso ottimo acquisto.", photo: null },
-            { name: "Francesca D.", rating: 5, text: "Mio marito era titubante, ma dopo aver provato questo kit la nostra vita è migliorata. Grazie!", photo: 'img/viagra/comm1.webp' },
-            { name: "Roberto", rating: 5, text: "Consegna rapida in 4 giorni. Tutti i prodotti sono fantastici. Il lubrificante è stata una scoperta.", photo: null },
-            { name: "Giuseppe", rating: 5, text: "Prodotti di qualità a prezzo conveniente. Servizio clienti eccellente.", photo: "img/viagra/comvia.webp" }
+            { name: "Marco", rating: 5, text: "Sono rimasto davvero colpito dalla qualità! La consegna è stata velocissima e tutto era perfettamente confezionato.", photo: null },
+            { name: "Luigi", rating: 4, text: "Devo ammettere che ero scettico all'inizio, ma dopo aver provato questo kit devo dire che ne è valsa la pena.", photo: null },
+            { name: "Francesca", rating: 5, text: "Il mio compagno era titubante, ma ora non potremmo essere più felici! Ha davvero migliorato la nostra intimità.", photo: 'img/viagra/comm1.webp' },
+            { name: "Roberto", rating: 5, text: "Ordinato lunedì, ricevuto venerdì! Sono entusiasta di ogni singolo prodotto del kit, specialmente il lubrificante.", photo: null },
+            { name: "Giuseppe", rating: 5, text: "Incredibile rapporto qualità-prezzo. Il servizio clienti mi ha anche aiutato con alcune domande. Consiglio!", photo: "img/viagra/comvia.webp" }
         ]
     },
     {
@@ -56,10 +56,10 @@ window.products = [
         specs: "Prodotti in silicone sicuro per il corpo, ABS e materiali premium. Include batterie dove necessario. Valore totale superiore a €350. Adatto a coppie di ogni orientamento.",
         usageTips: "Aprire una casella al giorno per creare attesa. Sperimentare insieme le sorprese. Non ci sono regole fisse. Pulire sempre i toys prima e dopo l'uso.",
         reviews: [
-            { name: "Simona", rating: 5, text: "Prodotti di qualità eccezionale. Ogni giorno una nuova sorpresa interessante.", photo: 'img/сalendar/comm6.webp' },
-            { name: "Davide", rating: 5, text: "Regalo perfetto per coppie. Ottima varietà di prodotti e qualità superiore.", photo: null },
-            { name: "Coppia Curiosa", rating: 4, text: "Esperienza molto positiva. Prodotti ben selezionati e confezionamento elegante.", photo: "img/сalendar/comm5.webp" },
-            { name: "Giulia e Matteo", rating: 5, text: "Consegna veloce in 3 giorni. Non vediamo l'ora di provare tutto!", photo: null }
+            { name: "Simona", rating: 5, text: "Non credevo che ogni giorno potesse essere così sorprendente! La qualità mi ha lasciata a bocca aperta.", photo: 'img/сalendar/comm6.webp' },
+            { name: "Davide", rating: 5, text: "L'ho regalato alla mia fidanzata per il suo compleanno e non potevamo essere più felici! Ogni prodotto è di qualità superiore.", photo: null },
+            { name: "Chiara", rating: 4, text: "Sono davvero soddisfatta dell'acquisto. Tutto è arrivato in un packaging elegante e discreto.", photo: "img/сalendar/comm5.webp" },
+            { name: "Giulia", rating: 5, text: "Arrivato in soli 3 giorni! Io e il mio ragazzo non vediamo l'ora di iniziare questa avventura insieme.", photo: null }
         ]
     },
     {
@@ -86,10 +86,10 @@ window.products = [
         specs: "Materiali sicuri per il corpo. Vibratore con batterie incluse. Manette con sgancio di sicurezza. Uovo in plastica rigida riutilizzabile.",
         usageTips: "Perfetto per cene romantiche o sorprese in camera. Iniziare con piumino e petali per l'atmosfera. Esplorare gradualmente tutti gli accessori.",
         reviews: [
-            { name: "Veronica", rating: 5, text: "Kit molto divertente, ogni elemento è una scoperta. Qualità ottima.", photo: 'img/egg/eggcom2.webp' },
-            { name: "Coppia Anonima", rating: 5, text: "Prodotti ben fatti e sicuri. Le manette sono morbide, il piumino crea la giusta tensione.", photo: null },
-            { name: "Sara", rating: 4, text: "Il mini vibratore è piccolo ma efficace. Ottimo rapporto qualità-prezzo.", photo: null },
-            { name: "Chiara", rating: 5, text: "Regalo perfetto per il partner. Confezionamento elegante e prodotti di qualità.", photo: 'img/egg/eggcom.webp'}
+            { name: "Veronica", rating: 5, text: "Che bello scoprire cosa c'era dentro! Ogni elemento mi ha stupita, la qualità è veramente ottima.", photo: 'img/egg/eggcom2.webp' },
+            { name: "Alessandro", rating: 5, text: "Ero curioso di provare e devo dire che sono rimasto molto soddisfatto. Le manette sono comode e il piumino... fantastico!", photo: null },
+            { name: "Sara", rating: 4, text: "Il mini vibratore è piccolo ma non sottovalutatelo! Per il prezzo che ho pagato è stato un affare incredibile.", photo: null },
+            { name: "Chiara", rating: 5, text: "L'ho regalato al mio fidanzato e siamo entrambi entusiasti! Il confezionamento è elegante e discreto.", photo: 'img/egg/eggcom.webp'}
         ]
     },
     {
@@ -118,11 +118,11 @@ window.products = [
         specs: "Vibratori in silicone medico sicuro. Ricaricabili senza batterie usa e getta. Cioccolato per stimolazione sensoriale. Materiali privi di sostanze chimiche dannose.",
         usageTips: "Iniziare con il gioco e controllo remoto. Creare ambiente con luci soffuse e cioccolato. Sperimentare con i diversi vibratori. Giocare a 'Verità o Dare' per complicità.",
         reviews: [
-            { name: "Isabella", rating: 5, text: "Il cioccolato funziona davvero! Effetto sorprendente e prodotti di qualità eccellente.", photo: "img/affair/affcom1.webp" },
-            { name: "Matteo", rating: 5, text: "Il Disco stick è fantastico. Ogni prodotto del set è ben progettato e funzionale.", photo: null },
-            { name: "Anna", rating: 5, text: "Terza volta che partecipo, sempre soddisfatta della qualità. Servizio eccellente.", photo: null },
-            { name: "Giulia", rating: 5, text: "Regalo perfetto per coppie. Confezionamento elegante e prodotti premium.", photo: null },
-            { name: "Sofia", rating: 5, text: "Prodotti di alta qualità, consegna veloce. Molto soddisfatta dell'acquisto.", photo: "img/affair/affcom2.webp" }
+            { name: "Isabella", rating: 5, text: "Non credevo che il cioccolato afrodisiaco funzionasse davvero! L'effetto mi ha sorpresa e la qualità è eccellente.", photo: "img/affair/affcom1.webp" },
+            { name: "Matteo", rating: 5, text: "Sono rimasto colpito dal Disco stick, ma in realtà ogni singolo prodotto del set è ben pensato e funzionale.", photo: null },
+            { name: "Anna", rating: 5, text: "È la terza volta che ordino da voi e sono sempre più soddisfatta! Qualità e servizio impeccabili.", photo: null },
+            { name: "Giulia", rating: 5, text: "L'ho preso come regalo per me e il mio partner. Il confezionamento è elegante e i prodotti sono davvero premium.", photo: null },
+            { name: "Sofia", rating: 5, text: "Sono davvero soddisfatta del mio acquisto! Tutto di alta qualità e la consegna è stata velocissima.", photo: "img/affair/affcom2.webp" }
         ]
     },
     {
@@ -150,10 +150,10 @@ window.products = [
         specs: "Altalena in nylon resistente con cinghie regolabili. Caramelle con ingredienti naturali. Preservativi in lattice premium. Dado in acrilico luminoso.",
         usageTips: "Montaggio sicuro dell'altalena seguendo istruzioni. Iniziare lentamente per familiarizzare. Verificare solidità porta e telaio. Comunicazione costante tra partner.",
         reviews: [
-            { name: "Coppia Avventurosa", rating: 5, text: "Kit completo per chi vuole sperimentare. Altalena robusta e accessori di qualità.", photo: 'img/intim/incom1.webp' },
-            { name: "Marco", rating: 4, text: "Prodotti interessanti, le caramelle hanno effetto. Altalena facile da montare.", photo: null },
-            { name: "Valentina", rating: 5, text: "Esperienza fantastica! Il dado luminoso aggiunge divertimento ai giochi.", photo: null },
-            { name: "Luca e Sara", rating: 5, text: "Kit perfetto per coppie che vogliono provare cose nuove. Qualità eccellente.", photo: 'img/intim/incom2.webp' }
+            { name: "Michela", rating: 5, text: "Io e il mio partner volevamo sperimentare qualcosa di nuovo e questo kit è stato perfetto! L'altalena è robusta e gli accessori di qualità.", photo: 'img/intim/incom1.webp' },
+            { name: "Marco", rating: 4, text: "Devo ammettere che ero curioso delle caramelle e posso confermare che hanno davvero effetto! L'altalena è stata facile da montare.", photo: null },
+            { name: "Valentina", rating: 5, text: "L'esperienza è stata fantastica! Il dado luminoso ha aggiunto un tocco di divertimento ai nostri giochi che non ci aspettavamo.", photo: null },
+            { name: "Luca", rating: 5, text: "Come coppia stavamo cercando qualcosa per ravvivare la nostra intimità e questo kit è stato perfetto. Qualità davvero eccellente!", photo: 'img/intim/incom2.webp' }
         ]
     }
 ];
